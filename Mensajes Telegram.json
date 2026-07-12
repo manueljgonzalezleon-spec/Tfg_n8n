@@ -1,0 +1,1925 @@
+{
+  "name": "Mensajes Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2080,
+        832
+      ],
+      "id": "ab9a46f7-e901-49f1-acf5-cb3d081710cb",
+      "name": "Telegram Trigger1",
+      "webhookId": "f5aa3c41-ba43-4c10-981e-5387138122a7",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "MENU_INFO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7832ab2e-1d96-4b02-96de-fdd1735676b9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Info"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "74222cb1-c99f-44ca-9fd0-fd928b8070f4",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "MENU_CITA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cita"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "61d4fa3e-cb53-4b6f-a108-c6287125fbc3",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "MENU_HUMANO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Humano"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -208,
+        720
+      ],
+      "id": "bf4616df-59b8-4412-a6b8-e0ac2a968d05",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger1').item.json.callback_query.from.id }}",
+        "text": "📅 Estas son las próximas fechas disponibles.  Selecciona la que mejor te venga 👇",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "=📅 {{ $json.output.slots.slot1 }}",
+                    "additionalFields": {
+                      "callback_data": "=SLOT_1"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "=📅 {{ $json.output.slots.slot2 }}",
+                    "additionalFields": {
+                      "callback_data": "SLOT_2"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "=📅 {{ $json.output.slots.slot3 }}",
+                    "additionalFields": {
+                      "callback_data": "SLOT_3"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        704,
+        848
+      ],
+      "id": "7e9cce95-6336-4679-b4c1-754c56508644",
+      "name": "Menu Cita",
+      "webhookId": "e295c15f-8737-4de1-8dc8-b9e83be598c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Llama a este numero de telefono: 611111111\nEntre las 9 y las 17h",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        1008
+      ],
+      "id": "617e1d8b-43f0-450b-b2a8-9341fea43f50",
+      "name": "Menu Humano",
+      "webhookId": "e295c15f-8737-4de1-8dc8-b9e83be598c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.event_type }}",
+                    "rightValue": "=callback",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e6b33618-3fe4-40eb-8eab-5756100398f0"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "callback"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b22bb6f1-3be0-405a-829f-81ef6bfb5836",
+                    "leftValue": "={{ $json.event_type }}",
+                    "rightValue": "message",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "message"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1648,
+        832
+      ],
+      "id": "69a907b6-e232-4966-992e-fae786f8d178",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "60386d34-7278-481b-875e-dd9c2fafb5cf",
+              "name": "event_type",
+              "value": "={{ $json.callback_query ? 'callback' : 'message' }}",
+              "type": "string"
+            },
+            {
+              "id": "76d74b28-0c46-4f9a-af93-cf7cc74d59a2",
+              "name": "chat_id",
+              "value": "={{ $json.callback_query?.message?.chat?.id ?? $json.message?.chat?.id }}",
+              "type": "string"
+            },
+            {
+              "id": "37e0c8d5-d39c-4ebd-a5f0-902ce176b180",
+              "name": "user_id",
+              "value": "={{ $json.callback_query?.from?.id ?? $json.message?.from?.id }}",
+              "type": "string"
+            },
+            {
+              "id": "4fc0ac20-e8e5-4cab-ae27-f1dd5384743c",
+              "name": "text",
+              "value": "={{ $json.message?.text ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "258bf526-b4ed-418e-a3cf-070b38e06f1f",
+              "name": "callback_query_id",
+              "value": "={{ $json.callback_query?.id ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "05e7342d-09ce-42be-a613-bcce84d02959",
+              "name": "action",
+              "value": "={{ $json.callback_query?.data ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f1282222-a5b5-4334-90a9-50ceeda1ee63",
+              "name": "action_norm",
+              "value": "={{ ($json.callback_query?.data ?? '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1856,
+        832
+      ],
+      "id": "e22446de-9b42-4637-ae8e-6c9ef27aeeb9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "👋 ¡Hola! Bienvenido/a.  Soy el asistente automático 🤖   ¿En qué puedo ayudarte hoy?  Selecciona una opción del menú 👇",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📅 Pedir o gestionar cita",
+                    "additionalFields": {
+                      "callback_data": "MENU_CITA"
+                    }
+                  },
+                  {
+                    "text": "ℹ️ Información",
+                    "additionalFields": {
+                      "callback_data": "MENU_INFO"
+                    }
+                  },
+                  {
+                    "text": "🧑 Hablar con una persona",
+                    "additionalFields": {
+                      "callback_data": "MENU_HUMANO"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1360,
+        1120
+      ],
+      "id": "6723adc8-3e11-45f0-9c0a-23b1ce55112b",
+      "name": "Telegram",
+      "webhookId": "355e4f71-6f42-4047-9f82-81f583061092",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "SLOT_",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "ba87237d-c061-432e-b267-994b4a70e000"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fechas"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0fef9a28-569e-494e-b88d-5e06e89f92bf",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "MENU_",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Menus"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d6c2e084-ca10-40dd-bda8-9348edd9d032",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1088,
+        448
+      ],
+      "id": "0a7db9e6-1003-4d54-9ab2-5a302851ed95",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram Trigger1').item.json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Procesando tu cita… 📅"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -896,
+        48
+      ],
+      "id": "f6d9c5b4-3c38-45cb-a5c7-3504e57cc18e",
+      "name": "Telegram1",
+      "webhookId": "f5f73037-cabc-499e-9187-bbb12ab8c367",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "JNQDq2Z7dICMxNr8BwGAn",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/JNQDq2Z7dICMxNr8BwGAn",
+          "cachedResultName": "Agendar cita TELEGRAM"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Telegram2').item.json.result.chat.id }}",
+            "telegram_user_id": "={{ $('Telegram2').item.json.result.chat.id }}",
+            "fecha": "={{\n  $('Telegram Trigger1').item.json.callback_query.data === \"SLOT_1\"\n    ? $('Telegram Trigger1').item.json.callback_query.message.reply_markup.inline_keyboard[0][0].text\n    : $('Telegram Trigger1').item.json.callback_query.data === \"SLOT_2\"\n      ? $('Telegram Trigger1').item.json.callback_query.message.reply_markup.inline_keyboard[1][0].text\n      : $('Telegram Trigger1').item.json.callback_query.message.reply_markup.inline_keyboard[2][0].text\n}}\n",
+            "origen": "telegram"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "telegram_user_id",
+              "displayName": "telegram_user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "slot",
+              "displayName": "slot",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "origen",
+              "displayName": "origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        208
+      ],
+      "id": "78de32a6-17b8-4dd2-9987-927401a6d2ff",
+      "name": "Execute Workflow1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Edit Fields').item.json.chat_id }}",
+        "text": "Procesando Cita",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        48
+      ],
+      "id": "02948971-1a5b-4afa-af01-f05e13f631bf",
+      "name": "Telegram2",
+      "webhookId": "30c83df7-1ce0-4111-a0dc-f7d03e2a3184",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Aqui mandamos la informacion de los servicios del negocio",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        528
+      ],
+      "id": "c65d29dc-b0fc-4a98-a84d-a71f0211cbe8",
+      "name": "Informacion Negocio",
+      "webhookId": "0fa7df65-68b9-4529-b16a-31aea9f7a594",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "flow": "START",
+            "step": "START_MENU",
+            "chat_id": "={{ $json.result.chat.id }}",
+            "updated_at": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "flow",
+              "displayName": "flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "step",
+              "displayName": "step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_slots",
+              "displayName": "last_slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1136,
+        1120
+      ],
+      "id": "d536fef5-78ae-467e-8a26-bda8c34467c8",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Telegram2').item.json.result.chat.id }}",
+            "flow": "CITA",
+            "step": "CITA_FINAL",
+            "updated_at": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "flow",
+              "displayName": "flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "step",
+              "displayName": "step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_slots",
+              "displayName": "last_slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "aeb3340f-34cf-44e9-90bc-054431056262",
+      "name": "Google Sheets1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "flow": "INFO",
+            "step": "INFO_ENVIADA",
+            "chat_id": "={{ $json.result.chat.id }}",
+            "updated_at": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "flow",
+              "displayName": "flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "step",
+              "displayName": "step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_slots",
+              "displayName": "last_slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        240,
+        528
+      ],
+      "id": "53ecad49-e655-4327-b16a-4445202db99b",
+      "name": "Google Sheets2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $json.result.chat.id }}",
+            "flow": "CITA",
+            "step": "CITA_MENU"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "flow",
+              "displayName": "flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "step",
+              "displayName": "step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_slots",
+              "displayName": "last_slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        912,
+        848
+      ],
+      "id": "efc41660-82ac-4750-80f9-962fdeb11289",
+      "name": "Google Sheets3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "flow": "HUMANO",
+            "step": "HUMANO_TLF",
+            "chat_id": "={{ $json.result.chat.id }}",
+            "updated_at": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "flow",
+              "displayName": "flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "step",
+              "displayName": "step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_slots",
+              "displayName": "last_slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        240,
+        1008
+      ],
+      "id": "41d1a5a0-4508-4b2b-ad44-3dec1cfd194d",
+      "name": "Google Sheets4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "chat_id",
+              "lookupValue": "={{ $('Edit Fields').item.json.chat_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        32,
+        720
+      ],
+      "id": "ea5a7757-24db-4f7d-b21a-4d8682b78ed2",
+      "name": "Google Sheets5",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "275c9b1c-ce5d-41af-bcf6-1b073e822b10",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c279bbb2-d97c-4f7b-9301-4b5417e72276",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        720
+      ],
+      "id": "ca892ce9-0a66-449c-a17c-08b801ad637c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Edit Fields').item.json.chat_id }}",
+        "message": "Dame tus datos en este enlace",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Correo electronico",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telefono",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        608
+      ],
+      "id": "e3a674b2-d488-4044-8e37-2e91b97f2086",
+      "name": "Telegram3",
+      "webhookId": "12de641b-47c2-4ed9-9750-9858ad1d6f7e",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chat_id": "={{ $('Edit Fields').item.json.user_id }}",
+            "name": "={{ $('Telegram3').item.json.data.Nombre }}",
+            "email": "={{ $('Telegram3').item.json.data['Correo electronico'] }}",
+            "phone": "={{ $('Telegram3').item.json.data.Telefono }}",
+            "flow": "CITA",
+            "step": "CITA_ENVIAR_SLOTS"
+          },
+          "matchingColumns": [
+            "chat_id"
+          ],
+          "schema": [
+            {
+              "id": "flow",
+              "displayName": "flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "step",
+              "displayName": "step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_slots",
+              "displayName": "last_slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1104,
+        608
+      ],
+      "id": "dec90db8-f7e4-4b55-844f-ecf3357a178a",
+      "name": "Google Sheets6",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger1').item.json.callback_query.from.id }}",
+        "text": "📅 Estas son las próximas fechas disponibles.  Selecciona la que mejor te venga 👇",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "=📅 {{ $json.output.slots.slot1 }}",
+                    "additionalFields": {
+                      "callback_data": "=SLOT_1"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "=📅 {{ $json.output.slots.slot2 }}",
+                    "additionalFields": {
+                      "callback_data": "SLOT_2"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "=📅 {{ $json.output.slots.slot3 }}",
+                    "additionalFields": {
+                      "callback_data": "SLOT_3"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        608
+      ],
+      "id": "a149bec8-831e-40e4-ae3a-f446d8c9f1d0",
+      "name": "Menu Cita1",
+      "webhookId": "e295c15f-8737-4de1-8dc8-b9e83be598c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "5nXxaQ8vwY8qpz4bdOBsE",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/5nXxaQ8vwY8qpz4bdOBsE",
+          "cachedResultName": "Comprobar Disponibilidad"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        848
+      ],
+      "id": "bf7fd11e-7324-4c93-a740-74b4441ae57b",
+      "name": "Comprobar fechas"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "5nXxaQ8vwY8qpz4bdOBsE",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/5nXxaQ8vwY8qpz4bdOBsE",
+          "cachedResultName": "Comprobar Disponibilidad"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        704,
+        608
+      ],
+      "id": "8799514f-f54d-4222-b088-8bc0e9bf351d",
+      "name": "Comprobar fechas1"
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $json.result.chat.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        48
+      ],
+      "id": "0ae33335-23bf-435a-aec3-c494b59b3195",
+      "name": "Telegram4",
+      "webhookId": "fcce1687-f109-4510-b262-29154dc006e7",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Telegram1": [
+      {
+        "json": {
+          "ok": true,
+          "result": true
+        }
+      }
+    ],
+    "Telegram Trigger1": [
+      {
+        "json": {
+          "update_id": 508233514,
+          "message": {
+            "message_id": 73,
+            "from": {
+              "id": 6941088492,
+              "is_bot": false,
+              "first_name": "Manuel",
+              "language_code": "en"
+            },
+            "chat": {
+              "id": 6941088492,
+              "first_name": "Manuel",
+              "type": "private"
+            },
+            "date": 1768385883,
+            "text": "Hola"
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Telegram Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Informacion Negocio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Menu Humano",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Telegram1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram1": {
+      "main": [
+        [
+          {
+            "node": "Telegram2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram2": {
+      "main": [
+        [
+          {
+            "node": "Telegram4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Informacion Negocio": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menu Cita": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menu Humano": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets5": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Telegram3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Comprobar fechas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram3": {
+      "main": [
+        [
+          {
+            "node": "Comprobar fechas1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Menu Cita1": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar fechas": {
+      "main": [
+        [
+          {
+            "node": "Menu Cita",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar fechas1": {
+      "main": [
+        [
+          {
+            "node": "Menu Cita1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram4": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute Workflow1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "68970a67-1320-43bb-9240-d0462c8cb0f2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "3UypNfRn4VdSO_ZZCIC08",
+  "tags": []
+}

@@ -1,0 +1,295 @@
+{
+  "name": "Buscar Citas",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "626a80e3-4a35-4615-8797-2c6d85dc8f47",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        48,
+        192
+      ],
+      "id": "a24827da-684b-4d90-b188-6e67a5d5fb7c",
+      "name": "Consultar Cita",
+      "webhookId": "626a80e3-4a35-4615-8797-2c6d85dc8f47"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7d8ce258-4b0d-4116-95bd-3e69bc436a1c",
+              "leftValue": "={{ $json }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        192
+      ],
+      "id": "63c7ce40-45d6-44e2-b756-707e4488422d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=Si tienes una cita en esta fecha: {{ $json.fecha_cita.toDateTime().plus(1,'hour').format('dd MM yyyy, hh:mm') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1152,
+        80
+      ],
+      "id": "1cd06cde-f68b-40e5-aa98-186fd33fdba0",
+      "name": "Cita encontrada"
+    },
+    {
+      "parameters": {
+        "content": "## Buscar citas",
+        "height": 480,
+        "width": 1340,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eb3f402f-33cb-4b44-95c9-d281cc3ae358",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appgBycmqUXDBsyIJ",
+          "mode": "list",
+          "cachedResultName": "Clientes_Neuralcall",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblT5ElFf9d1sLYSi",
+          "mode": "list",
+          "cachedResultName": "datos_cita",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ/tblT5ElFf9d1sLYSi"
+        },
+        "filterByFormula": "={telefono (from datos_usuarios)} = '{{ $json.Telefono_Cliente.toNumber() }}'\n",
+        "returnAll": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        704,
+        192
+      ],
+      "id": "cab53487-7504-48d2-99f4-af11aba0bcc1",
+      "name": "Consultar Cita1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "lDQz7jZQWjjnO6VR",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "No existe la cita, quieres agendar una?",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1152,
+        288
+      ],
+      "id": "50f185d7-254d-4a05-aa07-ce9a295b4d12",
+      "name": "No existe la cita1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0af9592-b4d0-496c-b0fe-18094b36706b",
+              "name": "Telefono_agente",
+              "value": "=+15735705141",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        272,
+        192
+      ],
+      "id": "74045f3b-19f0-43a9-9597-1ede68995327",
+      "name": "Añadir aqui el telefono del agente1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1068751e-581c-4832-a7b3-f06c52edf97f",
+              "name": "Telefono_Cliente",
+              "value": "={{ $json.Telefono_agente== $('Consultar Cita').item.json.body.system__caller_id?$('Consultar Cita').item.json.body.system__called_number:$('Consultar Cita').item.json.body.system__caller_id}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        192
+      ],
+      "id": "a7af5b07-a750-44e1-b8d9-1faba56c8df7",
+      "name": "Devuelve el telefono del cliente1"
+    }
+  ],
+  "pinData": {
+    "Consultar Cita": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n.srv832978.hstgr.cloud",
+            "user-agent": "ElevenLabs/1.0",
+            "content-length": "112",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "34.59.11.47",
+            "x-forwarded-host": "n8n.srv832978.hstgr.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "f6a04ae227ec",
+            "x-real-ip": "34.59.11.47"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "date": "2025-12-03",
+            "attendee_mail": "manuel@gmail.com",
+            "attendee_name": "Manuel González",
+            "system__caller_id": "+15735705141",
+            "system__called_number": "+34622573072"
+          },
+          "webhookUrl": "https://n8n.srv832978.hstgr.cloud/webhook/626a80e3-4a35-4615-8797-2c6d85dc8f47",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Consultar Cita": {
+      "main": [
+        [
+          {
+            "node": "Añadir aqui el telefono del agente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Cita encontrada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No existe la cita1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar Cita1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Añadir aqui el telefono del agente1": {
+      "main": [
+        [
+          {
+            "node": "Devuelve el telefono del cliente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Devuelve el telefono del cliente1": {
+      "main": [
+        [
+          {
+            "node": "Consultar Cita1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "bb1e8c3c-6ddb-4f2b-9d68-a6a4573f62e9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "xCpvRh730yFFdPzg8RbRB",
+  "tags": []
+}

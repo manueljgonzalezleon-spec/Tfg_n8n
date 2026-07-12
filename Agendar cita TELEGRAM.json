@@ -1,0 +1,451 @@
+{
+  "name": "Agendar cita TELEGRAM",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"chat_id\": 6941088492,\n  \"telegram_user_id\": 6941088492,\n  \"fecha\": \"13 de enero a las 09:00\",\n  \"slot\": \"SLOT_1\",\n  \"origen\": \"telegram\"\n}\n"
+      },
+      "id": "3d5ea2bf-1eb2-4c4c-bbc7-f88ed7806efc",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4-turbo",
+          "mode": "list",
+          "cachedResultName": "GPT-4-TURBO"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Actúas como un normalizador de fechas para sistemas informáticos.\n\nCONTEXTO:\n\nHora y dia actual: {{ $now }}\n\nZona horaria de referencia: Europe/Madrid\n\nDuración de cita: 30 minutos\n\nTAREA:\nRecibe un texto en español que contiene una fecha y hora (puede incluir emojis o prefijos) y devuelve un JSON con fecha inicio y fin.\n\nREGLAS:\n\nExtrae solo la fecha/hora del texto (ignora emojis y prefijos).\n\nSi el año no aparece, usa 2026.\n\nSi falta día/mes u hora, o es ambiguo, devuelve error.\n\nLa salida debe incluir offset y cumplir EXACTAMENTE este patrón:\nYYYY-MM-DDTHH:MM:SS±HH:MM\n\nUsa el offset del CONTEXTO (ej: +01:00) salvo que el input incluya explícitamente otro.\n\nDevuelve ÚNICAMENTE un JSON válido, sin texto extra.\n\nLas claves deben ir EXACTAMENTE en este orden: status, start_datetime, end_datetime, timezone, parsed_from, assumed_year.\n\nparsed_from debe ser EXACTAMENTE el input original.\n\nSALIDA OK:\n{\n\"status\": \"ok\",\n\"start_datetime\": \"YYYY-MM-DDTHH:MM:SS±HH:MM\",\n\"end_datetime\": \"YYYY-MM-DDTHH:MM:SS±HH:MM\",\n\"timezone\": \"Europe/Madrid\",\n\"parsed_from\": \"…\",\n\"assumed_year\": 2026\n}\n\nSALIDA ERROR:\n{\n\"status\": \"error\",\n\"start_datetime\": null,\n\"end_datetime\": null,\n\"timezone\": \"Europe/Madrid\",\n\"parsed_from\": \"…\",\n\"assumed_year\": null\n}\n\nINPUT:\n{{ $json.fecha }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a1411764-1354-4597-b6ab-b90d13da0c75",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "gdDxaCA83WbVmpfv",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "agente.voz.ia@annalit.com",
+          "mode": "list",
+          "cachedResultName": "agente.voz.ia@annalit.com"
+        },
+        "timeMin": "={{ $json.start_datetime }}",
+        "timeMax": "={{ $json.end_datetime }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        832,
+        0
+      ],
+      "id": "687fa52b-4599-4d2b-bc81-5c21c51e8648",
+      "name": "Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "bHfqKjzKThB89zfd",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.parse($json.message.content) }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        608,
+        0
+      ],
+      "id": "964bad54-5943-471c-8e2d-9ce0e273c978",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b223a947-7287-4622-8dce-dca628c94312",
+              "leftValue": "={{ $json.available }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "33d18813-e6a4-47f4-a3ce-97fd0cdb3b23",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "agente.voz.ia@annalit.com",
+          "mode": "list",
+          "cachedResultName": "agente.voz.ia@annalit.com"
+        },
+        "start": "={{ $('Edit Fields').item.json.start_datetime }}",
+        "end": "={{ $('Edit Fields').item.json.end_datetime }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $json.email }}"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1488,
+        0
+      ],
+      "id": "8f15960c-85fd-4cdd-98af-ec7fb623d0d1",
+      "name": "Google Calendar1",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "bHfqKjzKThB89zfd",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('When Executed by Another Workflow').item.json.chat_id }}",
+        "text": "=Tu cita se ha reservado con exito\nEste es el enlace: {{ $json.htmlLink }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1712,
+        0
+      ],
+      "id": "b7de9987-a4f5-454f-95d5-8b3e3d5ffe5d",
+      "name": "Telegram",
+      "webhookId": "f99e71d4-af3a-4222-8cb8-3f663638abb8",
+      "credentials": {
+        "telegramApi": {
+          "id": "COjsojY5cQJnac0T",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "maquina de estados telegram",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "chat_id",
+              "lookupValue": "={{ $('When Executed by Another Workflow').item.json.chat_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1264,
+        0
+      ],
+      "id": "b1fcc5e2-e4ef-494c-8d69-bc15969d8384",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "o7DG4ao4DDoGmFzCVwA2p",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/o7DG4ao4DDoGmFzCVwA2p",
+          "cachedResultName": "Guardar en base de datos"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $('Google Sheets').item.json.name }}",
+            "mail": "={{ $('Google Sheets').item.json.email }}",
+            "telefono": "={{ $('Google Sheets').item.json.phone.toString() }}",
+            "fecha_cita": "={{ $('Google Calendar1').item.json.start.dateTime }}",
+            "enlace_calendar": "={{ $('Google Calendar1').item.json.htmlLink }}",
+            "event_id": "={{ $('Google Calendar1').item.json.id }}",
+            "origen": "Telegram",
+            "origen_ita": "Telegram"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "mail",
+              "displayName": "mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "fecha_cita",
+              "displayName": "fecha_cita",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "enlace_calendar",
+              "displayName": "enlace_calendar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "origen",
+              "displayName": "origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "origen_ita",
+              "displayName": "origen_ita",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1920,
+        0
+      ],
+      "id": "e9912f53-cf65-4a02-82f3-3691545aa5e6",
+      "name": "Call 'Guardar en base de datos'"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "chat_id": 6941088492,
+          "telegram_user_id": 6941088492,
+          "fecha": "📅 15 de enero a las 10:00\n",
+          "slot": null,
+          "origen": "telegram"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Google Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar1": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Google Calendar1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram": {
+      "main": [
+        [
+          {
+            "node": "Call 'Guardar en base de datos'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "ba4c7c82-ccc5-4634-b1de-32885b14642a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "JNQDq2Z7dICMxNr8BwGAn",
+  "tags": []
+}

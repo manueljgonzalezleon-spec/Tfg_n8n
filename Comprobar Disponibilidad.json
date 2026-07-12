@@ -1,0 +1,159 @@
+{
+  "name": "Comprobar Disponibilidad",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=PROMPT FINAL (OUTPUT HUMANIZADO EN UN SOLO CAMPO)\n\nActúas como un asistente profesional de gestión de citas para una clínica capilar.\n\nEsta es la fecha y hora actuales: {{ $now }}\n\nTu tarea es comprobar la disponibilidad real del calendario conectado y devolver exactamente 3 franjas horarias disponibles para una cita.\n\nDebes consultar el calendario en modo availability / free-busy y utilizar únicamente huecos realmente libres.\n\nReglas obligatorias:\n\nAnaliza la disponibilidad del calendario para los próximos 3 a 7 días naturales.\n\nNo propongas horas que ya estén ocupadas por otros eventos.\n\nNo propongas horas en el pasado.\n\nCada franja debe tener una duración de 30 minutos.\n\nPrioriza siempre las franjas más cercanas en el tiempo.\n\nDevuelve exactamente 3 opciones, bien diferenciadas entre sí (por ejemplo: una por la mañana, otra por la tarde y otra en un día distinto).\n\nPara cada franja debes generar un único texto legible para WhatsApp, con este formato:\n\ndía del mes + mes + “a las” + hora de inicio\n\nEjemplo:\n\n“15 de marzo a las 18:30”\n\nNo incluyas la hora de fin en el texto.\n\nNo añadas explicaciones, comentarios ni texto adicional.\nLimítate exclusivamente a devolver las 3 opciones en el formato estructurado requerido.\n\n🔹 FORMATO DE SALIDA ESPERADO (Structured Output Parser)\n{\n  \"slots\": {\n    \"slot1\": \"15 de diciembre a las 09:00\",\n    \"slot2\": \"15 de abril a las 14:00\",\n    \"slot3\": \"16 de febrero a las 09:00\"\n  }\n}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -128
+      ],
+      "id": "f5172593-0a7d-4390-8fe5-fe0fad32aeda",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        96
+      ],
+      "id": "bbd3c4c1-c7c9-4e7a-bff4-8a7071ee04b7",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "gdDxaCA83WbVmpfv",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "agente.voz.ia@annalit.com",
+          "mode": "list",
+          "cachedResultName": "agente.voz.ia@annalit.com"
+        },
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', ``, 'string') }}",
+        "options": {
+          "outputFormat": "raw"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        112
+      ],
+      "id": "4929724b-2eb0-4651-aa55-702c4c7180c7",
+      "name": "Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "bHfqKjzKThB89zfd",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"slots\": {\n    \"slot1\": \"Miércoles 15 a las 09:00\",\n    \"slot2\": \"Miércoles 15 a las 14:00\",\n    \"slot3\": \"Jueves 16 a las 09:00\"\n  }\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        96
+      ],
+      "id": "820004dd-733a-4788-982b-287f32aeb34e",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -64,
+        -128
+      ],
+      "id": "085ab486-f40e-457c-96a8-390f56f493f6",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "6363996a-095b-4e2c-a3c9-d52ff6e76e7b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "5nXxaQ8vwY8qpz4bdOBsE",
+  "tags": []
+}

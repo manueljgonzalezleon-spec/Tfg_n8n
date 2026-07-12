@@ -1,0 +1,1219 @@
+{
+  "name": "Lanzar llamadas",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU",
+          "mode": "list",
+          "cachedResultName": "Form Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1230rdoSKRfgJBD97TfrZyLos-My8iJaxIULAl1kILDU/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        144,
+        288
+      ],
+      "id": "d7c13da1-03b4-48b1-ba49-5b88af052229",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "MyFgIXlW07oNSHBx",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "73ea3f44-8aef-415d-bc8d-0b3e1f48d9c2",
+              "leftValue": "={{ $json.Telefono.toString().length }}",
+              "rightValue": "9",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        288
+      ],
+      "id": "fc2c6697-5403-407a-b289-c93dabb3b291",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "64dfbe97-a07c-4ed2-a9f6-13d00b7e5f90",
+              "leftValue": "={{ $json.Telefono }}",
+              "rightValue": "34",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "0cc9311b-1fe4-4121-9eda-8b0d75e7d8fe",
+              "leftValue": "={{ $json.Telefono.toString().length }}",
+              "rightValue": "11",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        288
+      ],
+      "id": "1d18d6ee-eac8-48fc-b4de-044dc244b4a5",
+      "name": "Comprueba que tenga 11 digitos y empize por 34"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2065b5c1-3b93-4d95-8ba3-88b4eec4279d",
+              "leftValue": "={{ $json.Telefono }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        288
+      ],
+      "id": "7ce7762b-6ea4-48b7-a2b3-76178124aabf",
+      "name": "Comprueba que no esta vacio el telefono"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2135e25f-5f29-44ba-8090-8b2ba1f2e3ab",
+              "name": "=Telefono",
+              "value": "=34{{ $json.Telefono }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1024,
+        368
+      ],
+      "id": "abf44336-ab9d-45d5-b174-2805f9e82151",
+      "name": "añade 34 si tiene 9 digitos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8ae9f833-fccf-4400-94c5-76e21c5a9da1",
+              "name": "Telefono",
+              "value": "=+{{ $json.Telefono }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        96
+      ],
+      "id": "cc2a1eb9-a428-48ca-a042-e789e48ca0f0",
+      "name": "Añade '+' delante del prefijo"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Processes the ElevenLabs post-call transcription webhook data\n * to create a single, plain text transcript string.\n * This code is intended for use in an n8n Function node.\n */\nfunction processTranscript() {\n    // 1. Access the input data item. Assuming the webhook node passes a single item.\n    const item = items[0].json;\n\n    // 2. Safely access the deeply nested transcript array.\n    // The path is: item.body.data.transcript\n    const transcriptTurns = item?.body?.data?.transcript;\n\n    if (!transcriptTurns || !Array.isArray(transcriptTurns)) {\n        // Handle cases where the expected data path is missing\n        console.error(\"Could not find transcript array at the expected path: body.data.transcript\");\n        return [{ json: { transcript: \"ERROR: Transcript data missing.\" } }];\n    }\n\n    const transcriptLines = [];\n\n    // 3. Iterate through each turn to extract the role and message\n    for (const turn of transcriptTurns) {\n        // Ensure the message field exists and is not null (some internal turns might have message: null)\n        if (turn.message) {\n            // Capitalize the role (e.g., 'user' -> 'USER', 'agent' -> 'AGENT')\n            const role = turn.role.toUpperCase();\n            const message = turn.message.trim();\n\n            // Format the output line: ROLE: Message content\n            transcriptLines.push(`${role}: ${message}`);\n        }\n    }\n\n    // 4. Join all formatted lines into a single string, separated by newlines.\n    const plainTextTranscript = transcriptLines.join('\\n');\n\n    // 5. Return the result as a new item, ready for the Google Sheets node\n    return [{\n        json: {\n            transcript: plainTextTranscript\n        }\n    }];\n}\n\nreturn processTranscript();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        720
+      ],
+      "id": "f73e076f-7406-43a2-9ca4-22b2540fae54",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1WXqB99UQiPbAxHjX_cpZAhPi9IADpEvYN-auokiiU0E",
+          "mode": "list",
+          "cachedResultName": "Base de datos llamadas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WXqB99UQiPbAxHjX_cpZAhPi9IADpEvYN-auokiiU0E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WXqB99UQiPbAxHjX_cpZAhPi9IADpEvYN-auokiiU0E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "transcript": "={{ $json.transcript }}",
+            "timestamp": "={{ $('Webhook post llamada').item.json.body.data.conversation_initiation_client_data.dynamic_variables.system__time_utc.toDateTime().setZone('Europe/Madrid') }}",
+            "summary": "={{ $('Webhook post llamada').item.json.body.data.analysis.transcript_summary }}",
+            "direction": "={{ $('Webhook post llamada').item.json.body.data.metadata.phone_call.direction }}",
+            "to number": "={{ !($('Webhook post llamada').item.json.body.data.metadata.phone_call.direction ===\"outbound\")?$('Webhook post llamada').item.json.body.data.metadata.phone_call.agent_number:$('Webhook post llamada').item.json.body.data.metadata.phone_call.external_number}}",
+            "from number": "={{ $('Webhook post llamada').item.json.body.data.metadata.phone_call.direction ===\"outbound\"?$('Webhook post llamada').item.json.body.data.metadata.phone_call.agent_number:$('Webhook post llamada').item.json.body.data.metadata.phone_call.external_number}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "to number",
+              "displayName": "to number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "from number",
+              "displayName": "from number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "transcript",
+              "displayName": "transcript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        672,
+        624
+      ],
+      "id": "ce541f28-04ac-4300-bbd5-efbba25d6a8a",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iay9mPQEfw793WS8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "o4-mini",
+          "mode": "list",
+          "cachedResultName": "O4-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Eres un asistente que analiza transcripciones de llamadas de una clínica.\n\nTu tarea es extraer los siguientes campos en formato JSON válido:\n\n{\n  \"nombre_completo\": \"\",\n  \"telefono\": \"\",\n  \"motivo_consulta\": \"\",\n  \"correo_electronico\": \"\",\n  \"nivel_urgencia\": \"inmediata | alta | media | baja\",\n  \"resumen_llamada\": \"\",\n  \"asunto_correo\" (para enviar al dueño de negocio): \" \",\n}\n\nAnaliza el tono y contenido de la llamada para inferir la urgencia y el estado.\nSi el dato no aparece, déjalo vacío.\n\nTranscripción a analizar:\n{{ $json.transcript }}\n\nResponde solo con el JSON, sin texto adicional.\n"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        592,
+        832
+      ],
+      "id": "4fa0d06b-8bdb-4232-be73-71c43e2d8597",
+      "name": "Message a model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "gdDxaCA83WbVmpfv",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "agente.voz.ia@annalit.com",
+        "toEmail": "manueljgonzalezleon@gmail.com",
+        "subject": "=Nueva conversacion del agente",
+        "html": "=<html>\n  <body style=\"font-family: Arial, sans-serif; color: #333; line-height: 1.6;\">\n    <div style=\"max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e5e5e5; border-radius: 8px;\">\n      \n      <h2 style=\"color: #1a73e8; margin-bottom: 10px;\">📞 Nueva solicitud de llamada</h2>\n\n      <p>Hola,</p>\n      <p>Has recibido una nueva solicitud de contacto. Aquí tienes un resumen claro y organizado:</p>\n\n      <table style=\"width: 100%; border-collapse: collapse; margin-top: 15px;\">\n        <tr>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\"><strong>Nombre del cliente:</strong></td>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\">\n        {{ $json.message.content.nombre_completo }}</td>\n        </tr>\n        <tr>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\"><strong>Teléfono:</strong></td>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\">{{ $json.message.content.telefono }}</td>\n        </tr>\n        <tr>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\"><strong>Correo electrónico:</strong></td>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\">{{ $json.message.content.correo_electronico }}</td>\n        </tr>\n        <tr>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\"><strong>Motivo de la consulta:</strong></td>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\">{{ $json.message.content.motivo_consulta }}</td>\n        </tr>\n        <tr>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\"><strong>Nivel de urgencia:</strong></td>\n          <td style=\"padding: 8px; border-bottom: 1px solid #f0f0f0;\">{{ $json.message.content.nivel_urgencia }}</td>\n        </tr>\n      </table>\n\n      <p style=\"margin-top: 18px;\"><strong>Resumen detallado:</strong></p>\n      <p style=\"background: #fafafa; padding: 12px; border-left: 4px solid #1a73e8; border-radius: 4px;\">\n        {{ $json.message.content.resumen_llamada }}\n      </p>\n\n      <p style=\"margin-top: 22px;\">Por favor, revisa la información y ponte en contacto con el cliente cuando te sea posible.</p>\n\n      <p style=\"margin-top: 25px;\">Un saludo,<br><strong>Asistente Virtual Automatizado</strong></p>\n\n    </div>\n  </body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        960,
+        832
+      ],
+      "id": "cb49cbc1-6a1b-4c2e-8d0c-18ad32a1f1dd",
+      "name": "Send Email",
+      "webhookId": "f55b0cb3-ffe7-4762-b48c-496b8948d7e7",
+      "credentials": {
+        "smtp": {
+          "id": "3E7AMATtWplip6uP",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.elevenlabs.io/v1/convai/twilio/outbound-call",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "xi-api-key",
+              "value": "sk_73530bdca70b4eb5c01e846f2a50161a4bbf0c0000dd99cd"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "agent_id",
+              "value": "agent_8001k94pwjkpefktc7ve4rxvdw77"
+            },
+            {
+              "name": "agent_phone_number_id",
+              "value": "phnum_5401ka8y9a85etztp41tbbgf1v65"
+            },
+            {
+              "name": "to_number",
+              "value": "={{ $json.Telefono }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1024,
+        96
+      ],
+      "id": "d75de1ab-7484-4501-8787-e81dc1b145ed",
+      "name": "Hacer llamada"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d77ccb26-a64d-42cb-809f-b9341b07f175",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        144,
+        736
+      ],
+      "id": "c21da116-4037-4184-9ce5-9e7c8e9d4f68",
+      "name": "Webhook post llamada",
+      "webhookId": "d77ccb26-a64d-42cb-809f-b9341b07f175"
+    },
+    {
+      "parameters": {
+        "content": "## Post Llamada\n",
+        "height": 400,
+        "width": 1260
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        592
+      ],
+      "id": "e5cc94bf-ad5d-43b3-a129-3adb47c6ea11",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Lanzar llamada\n",
+        "height": 560,
+        "width": 1260,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f7ac24fa-d22e-47e0-a4b7-83f0c7b8777b",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {
+    "Google Sheets Trigger": [
+      {
+        "json": {
+          "Nombre completo": "Manuel",
+          "Telefono": 622573072,
+          "Correo Electronico": "manueljgonzalezleon@gmail.com",
+          "Fecha de Solicitud": "19/11/2025, 10:34"
+        }
+      }
+    ],
+    "Webhook post llamada": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n.srv832978.hstgr.cloud",
+            "user-agent": "ElevenLabs/1.0",
+            "content-length": "12407",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br",
+            "content-type": "application/json",
+            "elevenlabs-signature": "t=1763628612,v0=108625383c391e782f9b5e15556e4a9281e3fa3a0ce083d1085cdb3573b5d5a0",
+            "x-forwarded-for": "34.59.11.47",
+            "x-forwarded-host": "n8n.srv832978.hstgr.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "f6a04ae227ec",
+            "x-real-ip": "34.59.11.47"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "type": "post_call_transcription",
+            "event_timestamp": 1763628612,
+            "data": {
+              "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+              "conversation_id": "conv_9401kag78f75f0xt9pf5vkwkah0z",
+              "status": "done",
+              "user_id": null,
+              "branch_id": null,
+              "transcript": [
+                {
+                  "role": "agent",
+                  "agent_metadata": {
+                    "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                    "branch_id": null,
+                    "workflow_node_id": null
+                  },
+                  "message": "¡Hola! ¿Cómo puedo ayudarte hoy?",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 0,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_tts_service_ttfb": {
+                        "elapsed_time": 0.24287911300052656
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": null
+                },
+                {
+                  "role": "user",
+                  "agent_metadata": null,
+                  "message": "Hola, buenas. Quiero solicitar una cita para mañana a las dos y media.",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 3,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_asr_trailing_service_latency": {
+                        "elapsed_time": 0.11231222100104787
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": "audio"
+                },
+                {
+                  "role": "agent",
+                  "agent_metadata": {
+                    "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                    "branch_id": null,
+                    "workflow_node_id": null
+                  },
+                  "message": "Perfecto, necesito tu nombre, email y móvil.",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 9,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_llm_service_ttf_sentence": {
+                        "elapsed_time": 0.47829072500098846
+                      },
+                      "convai_llm_service_ttfb": {
+                        "elapsed_time": 0.35539914699984365
+                      },
+                      "convai_llm_service_tt_last_sentence": {
+                        "elapsed_time": 0.4782545570014918
+                      },
+                      "convai_tts_service_ttfb": {
+                        "elapsed_time": 0.20309357899895986
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": {
+                    "model_usage": {
+                      "gemini-2.5-flash": {
+                        "input": {
+                          "tokens": 1516,
+                          "price": 0.0002274
+                        },
+                        "input_cache_read": {
+                          "tokens": 0,
+                          "price": 0
+                        },
+                        "input_cache_write": {
+                          "tokens": 0,
+                          "price": 0
+                        },
+                        "output_total": {
+                          "tokens": 11,
+                          "price": 0.0000065999999999999995
+                        }
+                      }
+                    }
+                  },
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": null
+                },
+                {
+                  "role": "user",
+                  "agent_metadata": null,
+                  "message": "Mi nombre es Manuel González. Mi email es manueljgonzalezleón.com y mi móvil es 622-57-3072.",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 12,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_asr_trailing_service_latency": {
+                        "elapsed_time": 0.11821161799889524
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": "audio"
+                },
+                {
+                  "role": "agent",
+                  "agent_metadata": {
+                    "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                    "branch_id": null,
+                    "workflow_node_id": null
+                  },
+                  "message": null,
+                  "multivoice_message": null,
+                  "tool_calls": [
+                    {
+                      "type": "webhook",
+                      "request_id": "Book_Meeting_bed23efde9fd41c38a75149933927ed9",
+                      "tool_name": "Book_Meeting",
+                      "params_as_json": "{\"start\": \"2025-11-21T13:30:00Z\", \"beventTypeId\": 1351801, \"attendee\": {\"timeZone\": \"Europe/Madrid\", \"name\": \"Manuel Gonz\\u00e1lez\", \"email\": \"manueljgonzalezleon.com\"}}",
+                      "tool_has_been_called": true,
+                      "tool_details": {
+                        "type": "webhook",
+                        "method": "POST",
+                        "url": "https://n8n.srv832978.hstgr.cloud/webhook/24d86b91-fdbb-4dba-9adb-a276ace12cf9",
+                        "headers": {
+                          "cal-api-version": "2024-08-13",
+                          "Content-Type": "application/json",
+                          "Bearer": "<REDACTED>"
+                        },
+                        "path_params": {},
+                        "query_params": {},
+                        "body": "{\"start\": \"2025-11-21T13:30:00Z\", \"attendee\": {\"timeZone\": \"Europe/Madrid\", \"email\": \"manueljgonzalezleon.com\", \"name\": \"Manuel Gonz\\u00e1lez\"}, \"beventTypeId\": 1351801}"
+                      }
+                    }
+                  ],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 30,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_llm_service_ttfb": {
+                        "elapsed_time": 0.927146955000353
+                      },
+                      "convai_llm_tool_request_generation_latency": {
+                        "elapsed_time": 0.9277719149977202
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": null
+                },
+                {
+                  "role": "agent",
+                  "agent_metadata": {
+                    "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                    "branch_id": null,
+                    "workflow_node_id": null
+                  },
+                  "message": null,
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [
+                    {
+                      "request_id": "Book_Meeting_bed23efde9fd41c38a75149933927ed9",
+                      "tool_name": "Book_Meeting",
+                      "result_value": "Cita agendada con éxito",
+                      "is_error": false,
+                      "tool_has_been_called": true,
+                      "tool_latency_secs": 4.346817358000408,
+                      "dynamic_variable_updates": [],
+                      "type": "webhook"
+                    }
+                  ],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 30,
+                  "conversation_turn_metrics": null,
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": null
+                },
+                {
+                  "role": "agent",
+                  "agent_metadata": {
+                    "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                    "branch_id": null,
+                    "workflow_node_id": null
+                  },
+                  "message": "Confirmo: Manuel González, manueljgonzalezleón.com, 622...",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 30,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_llm_service_ttf_sentence": {
+                        "elapsed_time": 0.5886606330022914
+                      },
+                      "convai_llm_service_ttfb": {
+                        "elapsed_time": 0.4490829890019086
+                      },
+                      "convai_llm_service_tt_last_sentence": {
+                        "elapsed_time": 0.6782392740024079
+                      },
+                      "convai_tts_service_ttfb": {
+                        "elapsed_time": 0.3058178659994155
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": {
+                    "model_usage": {
+                      "gemini-2.5-flash": {
+                        "input": {
+                          "tokens": 1840,
+                          "price": 0.000276
+                        },
+                        "input_cache_read": {
+                          "tokens": 1337,
+                          "price": 0
+                        },
+                        "input_cache_write": {
+                          "tokens": 0,
+                          "price": 0
+                        },
+                        "output_total": {
+                          "tokens": 103,
+                          "price": 0.0000618
+                        }
+                      }
+                    }
+                  },
+                  "interrupted": true,
+                  "original_message": "Confirmo: Manuel González, manueljgonzalezleón.com, 622 573 072, demo Neural Call, el 21 de noviembre a las 14:30. Te llegará un recordatorio. ¿Correcto?",
+                  "source_medium": null
+                },
+                {
+                  "role": "user",
+                  "agent_metadata": null,
+                  "message": "Sí, perfecto.",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 33,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_asr_trailing_service_latency": {
+                        "elapsed_time": 0.14378867800041917
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": "audio"
+                },
+                {
+                  "role": "agent",
+                  "agent_metadata": {
+                    "agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                    "branch_id": null,
+                    "workflow_node_id": null
+                  },
+                  "message": "...",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 36,
+                  "conversation_turn_metrics": {
+                    "metrics": {
+                      "convai_llm_service_ttf_sentence": {
+                        "elapsed_time": 0.4845479779978632
+                      },
+                      "convai_llm_service_ttfb": {
+                        "elapsed_time": 0.32383035699967877
+                      },
+                      "convai_llm_service_tt_last_sentence": {
+                        "elapsed_time": 0.7361268149979878
+                      },
+                      "convai_tts_service_ttfb": {
+                        "elapsed_time": 0.32874254299895256
+                      }
+                    }
+                  },
+                  "rag_retrieval_info": null,
+                  "llm_usage": {
+                    "model_usage": {
+                      "gemini-2.5-flash": {
+                        "input": {
+                          "tokens": 1641,
+                          "price": 0.00024615
+                        },
+                        "input_cache_read": {
+                          "tokens": 0,
+                          "price": 0
+                        },
+                        "input_cache_write": {
+                          "tokens": 0,
+                          "price": 0
+                        },
+                        "output_total": {
+                          "tokens": 58,
+                          "price": 0.0000348
+                        }
+                      }
+                    }
+                  },
+                  "interrupted": true,
+                  "original_message": "Confirmo: Manuel González, manueljgonzalezleón.com, 622 57 30 72, demo Neural Call, el veintiuno de noviembre a las catorce y treinta. Te llegará un recordatorio. ¿Correcto?",
+                  "source_medium": null
+                },
+                {
+                  "role": "user",
+                  "agent_metadata": null,
+                  "message": "Sí, perfecto.",
+                  "multivoice_message": null,
+                  "tool_calls": [],
+                  "tool_results": [],
+                  "feedback": null,
+                  "llm_override": null,
+                  "time_in_call_secs": 33,
+                  "conversation_turn_metrics": null,
+                  "rag_retrieval_info": null,
+                  "llm_usage": null,
+                  "interrupted": false,
+                  "original_message": null,
+                  "source_medium": null
+                }
+              ],
+              "metadata": {
+                "start_time_unix_secs": 1763628572,
+                "accepted_time_unix_secs": 1763628573,
+                "call_duration_secs": 37,
+                "cost": 249,
+                "deletion_settings": {
+                  "deletion_time_unix_secs": null,
+                  "deleted_logs_at_time_unix_secs": null,
+                  "deleted_audio_at_time_unix_secs": null,
+                  "deleted_transcript_at_time_unix_secs": null,
+                  "delete_transcript_and_pii": false,
+                  "delete_audio": false
+                },
+                "feedback": {
+                  "type": null,
+                  "overall_score": null,
+                  "likes": 0,
+                  "dislikes": 0,
+                  "rating": null,
+                  "comment": null
+                },
+                "authorization_method": "signed_url",
+                "charging": {
+                  "dev_discount": false,
+                  "is_burst": false,
+                  "tier": "creator",
+                  "llm_usage": {
+                    "irreversible_generation": {
+                      "model_usage": {
+                        "gemini-2.5-flash": {
+                          "input": {
+                            "tokens": 4997,
+                            "price": 0.00074955
+                          },
+                          "input_cache_read": {
+                            "tokens": 1337,
+                            "price": 0
+                          },
+                          "input_cache_write": {
+                            "tokens": 0,
+                            "price": 0
+                          },
+                          "output_total": {
+                            "tokens": 172,
+                            "price": 0.00010319999999999999
+                          }
+                        }
+                      }
+                    },
+                    "initiated_generation": {
+                      "model_usage": {
+                        "gemini-2.5-flash": {
+                          "input": {
+                            "tokens": 4997,
+                            "price": 0.00074955
+                          },
+                          "input_cache_read": {
+                            "tokens": 1337,
+                            "price": 0
+                          },
+                          "input_cache_write": {
+                            "tokens": 0,
+                            "price": 0
+                          },
+                          "output_total": {
+                            "tokens": 172,
+                            "price": 0.00010319999999999999
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "llm_price": 0.00085275,
+                  "llm_charge": 3,
+                  "call_charge": 246,
+                  "free_minutes_consumed": 0,
+                  "free_llm_dollars_consumed": 0
+                },
+                "phone_call": {
+                  "direction": "outbound",
+                  "phone_number_id": "phnum_5401ka8y9a85etztp41tbbgf1v65",
+                  "agent_number": "+15735705141",
+                  "external_number": "+34622573072",
+                  "type": "twilio",
+                  "stream_sid": "MZ8e7fa69c17647133571b66704d5e9b85",
+                  "call_sid": "CA4c59ce47753263b97c03849f567648ea"
+                },
+                "batch_call": null,
+                "termination_reason": "Call ended by remote party",
+                "error": null,
+                "warnings": [],
+                "main_language": "es",
+                "rag_usage": null,
+                "text_only": false,
+                "features_usage": {
+                  "language_detection": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "transfer_to_agent": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "transfer_to_number": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "multivoice": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "dtmf_tones": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "external_mcp_servers": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "pii_zrm_workspace": false,
+                  "pii_zrm_agent": false,
+                  "tool_dynamic_variable_updates": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "is_livekit": false,
+                  "voicemail_detection": {
+                    "enabled": false,
+                    "used": false
+                  },
+                  "workflow": {
+                    "enabled": false,
+                    "tool_node": {
+                      "enabled": false,
+                      "used": false
+                    },
+                    "standalone_agent_node": {
+                      "enabled": false,
+                      "used": false
+                    },
+                    "phone_number_node": {
+                      "enabled": false,
+                      "used": false
+                    },
+                    "end_node": {
+                      "enabled": false,
+                      "used": false
+                    }
+                  },
+                  "agent_testing": {
+                    "enabled": false,
+                    "tests_ran_after_last_modification": false,
+                    "tests_ran_in_last_7_days": false
+                  }
+                },
+                "eleven_assistant": {
+                  "is_eleven_assistant": false
+                },
+                "initiator_id": null,
+                "conversation_initiation_source": "twilio",
+                "conversation_initiation_source_version": null,
+                "timezone": "Europe/Madrid",
+                "initiation_trigger": {
+                  "trigger_type": "default"
+                },
+                "async_metadata": null,
+                "whatsapp": null,
+                "agent_created_from": "ui",
+                "agent_last_updated_from": "ui"
+              },
+              "analysis": {
+                "evaluation_criteria_results": {},
+                "data_collection_results": {},
+                "call_successful": "success",
+                "transcript_summary": "The user, Manuel González, requested an appointment for the next day at 2:30 PM. The agent collected his name, email (manueljgonzalezleon.com), and phone number. The agent then booked the meeting using a tool, and confirmed the details with the user. The booking was successful.\n",
+                "call_summary_title": "Meeting booking request"
+              },
+              "conversation_initiation_client_data": {
+                "conversation_config_override": {
+                  "turn": null,
+                  "tts": null,
+                  "conversation": null,
+                  "agent": null
+                },
+                "custom_llm_extra_body": {},
+                "user_id": null,
+                "source_info": {
+                  "source": null,
+                  "version": null
+                },
+                "dynamic_variables": {
+                  "system__agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                  "system__current_agent_id": "agent_8001k94pwjkpefktc7ve4rxvdw77",
+                  "system__conversation_id": "conv_9401kag78f75f0xt9pf5vkwkah0z",
+                  "system__caller_id": "+15735705141",
+                  "system__called_number": "+34622573072",
+                  "system__call_duration_secs": 36,
+                  "system__time_utc": "2025-11-20T08:50:09.615384+00:00",
+                  "system__time": "Thursday, 09:50 20 November 2025",
+                  "system__timezone": "Europe/Madrid",
+                  "system__call_sid": "CA4c59ce47753263b97c03849f567648ea"
+                }
+              }
+            }
+          },
+          "webhookUrl": "https://n8n.srv832978.hstgr.cloud/webhook/d77ccb26-a64d-42cb-809f-b9341b07f175",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Comprueba que no esta vacio el telefono",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "añade 34 si tiene 9 digitos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprueba que tenga 11 digitos y empize por 34": {
+      "main": [
+        [
+          {
+            "node": "Añade '+' delante del prefijo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprueba que no esta vacio el telefono": {
+      "main": [
+        [
+          {
+            "node": "Comprueba que tenga 11 digitos y empize por 34",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "añade 34 si tiene 9 digitos": {
+      "main": [
+        [
+          {
+            "node": "Comprueba que tenga 11 digitos y empize por 34",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Añade '+' delante del prefijo": {
+      "main": [
+        [
+          {
+            "node": "Hacer llamada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook post llamada": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "43937135-22ef-4ba1-a412-cbc30ca96f02",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "RHtpmi390vXPgjHjcP3Ij",
+  "tags": []
+}

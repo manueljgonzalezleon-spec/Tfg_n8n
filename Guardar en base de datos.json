@@ -1,0 +1,641 @@
+{
+  "name": "Guardar en base de datos",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "mail"
+            },
+            {
+              "name": "nombre"
+            },
+            {
+              "name": "telefono"
+            },
+            {
+              "name": "fecha_cita"
+            },
+            {
+              "name": "enlace_calendar"
+            },
+            {
+              "name": "event_id"
+            },
+            {
+              "name": "origen"
+            },
+            {
+              "name": "origen_cita"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        48,
+        128
+      ],
+      "id": "9ac2c124-2998-4e7f-991f-b5deea9046f8",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appgBycmqUXDBsyIJ",
+          "mode": "list",
+          "cachedResultName": "Clientes_Neuralcall",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblftfiIQgA3qU4Tn",
+          "mode": "list",
+          "cachedResultName": "datos_usuarios",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ/tblftfiIQgA3qU4Tn"
+        },
+        "filterByFormula": "={telefono} = {{ $json.telefono }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        272,
+        128
+      ],
+      "id": "b70063c1-5d4b-4b7d-9870-d87e7cc698d2",
+      "name": "Airtable6",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "lDQz7jZQWjjnO6VR",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appgBycmqUXDBsyIJ",
+          "mode": "list",
+          "cachedResultName": "Clientes_Neuralcall",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblftfiIQgA3qU4Tn",
+          "mode": "list",
+          "cachedResultName": "datos_usuarios",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ/tblftfiIQgA3qU4Tn"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $('When Executed by Another Workflow').item.json.nombre }}\n",
+            "correo": "={{ $('When Executed by Another Workflow').item.json.mail }}",
+            "telefono": "={{ $('When Executed by Another Workflow').item.json.telefono.startsWith(34)? $('When Executed by Another Workflow').item.json.telefono.replaceAll(' ',''):\"34\"+$('When Executed by Another Workflow').item.json.telefono.replaceAll(' ','')}}",
+            "origen": "={{ $('When Executed by Another Workflow').item.json.origen }}",
+            "fecha_alta": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "fecha_alta",
+              "displayName": "fecha_alta",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "origen",
+              "displayName": "origen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "notas_publicas",
+              "displayName": "notas_publicas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Imported table 2",
+              "displayName": "Imported table 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Imported table 2 (2)",
+              "displayName": "Imported table 2 (2)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Imported table 2 (3)",
+              "displayName": "Imported table 2 (3)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "informacion_cita",
+              "displayName": "informacion_cita",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "informacion_cita 2",
+              "displayName": "informacion_cita 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "datos_cita",
+              "displayName": "datos_cita",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "datos_cita 2",
+              "displayName": "datos_cita 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "datos_cita 3",
+              "displayName": "datos_cita 3",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "datos_cita 4",
+              "displayName": "datos_cita 4",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        928,
+        208
+      ],
+      "id": "c86d643d-944c-4c07-bd3f-b4bedab4e42f",
+      "name": "Airtable3",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "lDQz7jZQWjjnO6VR",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appgBycmqUXDBsyIJ",
+          "mode": "list",
+          "cachedResultName": "Clientes_Neuralcall",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblT5ElFf9d1sLYSi",
+          "mode": "list",
+          "cachedResultName": "datos_cita",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ/tblT5ElFf9d1sLYSi"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha_cita": "={{ $('When Executed by Another Workflow').item.json.fecha_cita }}",
+            "usuario": "=[\"{{  (Object.keys($('Airtable6').item.json).length === 0 ? $json.id : $('Airtable6').item.json.id)  }}\"]\n",
+            "enlace_calendar": "={{ $('When Executed by Another Workflow').item.json.enlace_calendar }}",
+            "notas_internas": "=",
+            "tipo_cita": "=",
+            "origen_cita": "={{ $('When Executed by Another Workflow').item.json.origen_cita }}",
+            "event_id": "={{ $('When Executed by Another Workflow').item.json.event_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha_cita",
+              "displayName": "fecha_cita",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "nombre (from datos_usuarios)",
+              "displayName": "nombre (from datos_usuarios)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "telefono (from datos_usuarios)",
+              "displayName": "telefono (from datos_usuarios)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "correo (from datos_usuarios)",
+              "displayName": "correo (from datos_usuarios)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "tipo_cita",
+              "displayName": "tipo_cita",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "estado_cita",
+              "displayName": "estado_cita",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Disponible",
+                  "value": "Disponible"
+                },
+                {
+                  "name": "Pendiente",
+                  "value": "Pendiente"
+                },
+                {
+                  "name": "Cancelada",
+                  "value": "Cancelada"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "origen_cita",
+              "displayName": "origen_cita",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "notas_internas",
+              "displayName": "notas_internas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "enlace_calendar",
+              "displayName": "enlace_calendar",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1152,
+        128
+      ],
+      "id": "21a76293-9e92-4af2-94ee-e6691849af6e",
+      "name": "Airtable7",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "lDQz7jZQWjjnO6VR",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\n  \nconst data2 = $input;\n \nconst data = $json;\n\nconst isEmpty = !data || Object.keys(data).length === 0;\n\nreturn {\n  json: {\n    ...data,\n    isEmpty\n  }\n};\n\nreturn {\n  json: {\n    ...data,\n    isEmpty\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        128
+      ],
+      "id": "c2b9f2b6-7459-4319-9dae-5c3908c20e5c",
+      "name": "Code",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2c35e2a-3b74-445b-9fb0-c85b01a96769",
+              "leftValue": "={{ $json.isEmpty }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        128
+      ],
+      "id": "1b2c35f8-44de-4be8-a314-e4aba23ee9db",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "content": "## Guardar en Airtable",
+        "height": 360,
+        "width": 1300,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "69e30dca-5be2-4049-a1f5-6f9d935b72a4",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "mail": "manueljgonzalezleon@gmail.com",
+          "nombre": "Nacho Alcalde",
+          "telefono": "34622573072",
+          "fecha_cita": "2026-11-05T11:30:00+01:00",
+          "enlace_calendar": "https://www.google.com/calendar/event?eid=ZGtwdDc0Z2wybW1icTM2NDRwbmQ0ZmVyZmMgYWdlbnRlLnZvei5pYUBhbm5hbGl0LmNvbQ",
+          "event_id": "dkpt74gl2mmbq3644pnd4ferfc",
+          "origen": "elevenlabs",
+          "origen_cita": "elevenlabs"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Airtable6": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Airtable6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable3": {
+      "main": [
+        [
+          {
+            "node": "Airtable7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Airtable7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Airtable3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "aaae69ef-52cb-4313-9bd0-867454ba245b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "o7DG4ao4DDoGmFzCVwA2p",
+  "tags": []
+}

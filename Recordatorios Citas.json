@@ -1,0 +1,168 @@
+{
+  "name": "Recordatorios Citas",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -416,
+        -176
+      ],
+      "id": "f906bcd2-8fe6-4166-82d0-1ba5408e2ddf",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appgBycmqUXDBsyIJ",
+          "mode": "list",
+          "cachedResultName": "Clientes_Neuralcall",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblT5ElFf9d1sLYSi",
+          "mode": "list",
+          "cachedResultName": "datos_cita",
+          "cachedResultUrl": "https://airtable.com/appgBycmqUXDBsyIJ/tblT5ElFf9d1sLYSi"
+        },
+        "filterByFormula": "AND(\n  {fecha_cita} >= DATEADD(TODAY(), 1, \"days\"),\n  {fecha_cita} <  DATEADD(TODAY(), 2, \"days\")\n)\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -192,
+        -176
+      ],
+      "id": "1712ca52-fce3-4eb4-94cf-08622cb3a350",
+      "name": "Airtable",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "lDQz7jZQWjjnO6VR",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "agente.voz.ia@annalit.com",
+        "toEmail": "={{ $json['correo (from datos_usuarios)'][0] }}",
+        "subject": "Recordatorio Cita",
+        "html": "=<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n    <title>Recordatorio de cita</title>\n  </head>\n  <body style=\"margin:0;padding:0;background:#f6f7fb;font-family:Arial,Helvetica,sans-serif;color:#111;\">\n    <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#f6f7fb;padding:24px 0;\">\n      <tr>\n        <td align=\"center\" style=\"padding:0 16px;\">\n          <table role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.06);\">\n            \n            <!-- Header -->\n            <tr>\n              <td style=\"padding:22px 24px;background:#111827;color:#ffffff;\">\n                <div style=\"font-size:18px;font-weight:700;line-height:1.2;\">Recordatorio de tu cita</div>\n                <div style=\"font-size:13px;opacity:0.9;margin-top:4px;\">Este es un recordatorio automático</div>\n              </td>\n            </tr>\n\n            <!-- Body -->\n            <tr>\n              <td style=\"padding:24px;\">\n                <p style=\"margin:0 0 14px;font-size:14px;line-height:1.6;\">\n                  Hola <strong>{{ $json['nombre (from datos_usuarios)'][0] }}</strong>,\n                </p>\n\n                <p style=\"margin:0 0 18px;font-size:14px;line-height:1.6;\">\n                  Te recordamos que tienes una cita programada para:{{ $json.fecha_cita.toDateTime().setLocale('es').format(\"d 'de' LLLL 'de' yyyy, HH:mm\") }}\n\n                </p>\n\n                <!-- App\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        256,
+        -176
+      ],
+      "id": "02b87825-cc50-4462-b160-2b3bd28de50d",
+      "name": "Send Email",
+      "webhookId": "beb788fa-8e0c-4a2f-a3e8-d99383222c7f",
+      "credentials": {
+        "smtp": {
+          "id": "3E7AMATtWplip6uP",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4258431b-3fa0-4daf-922d-c8f2dc152482",
+              "leftValue": "={{$json}}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        16,
+        -176
+      ],
+      "id": "c6abfeba-26dd-4c82-a526-187b929f3e45",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "80938009-c58e-4628-aec4-699b2b908b6a",
+  "meta": {
+    "instanceId": "3700f501084aae27c3f50a6fc476acbd9955e93713cad9802e15a9de14b8eccb"
+  },
+  "id": "vGFfBDL7mka1T1eGtc5wI",
+  "tags": []
+}
